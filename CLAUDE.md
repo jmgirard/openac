@@ -11,19 +11,17 @@ Guidance for Claude Code when working in the openac repository.
 
 ## Project tracking (cairn)
 
-This repo uses the cairn plugin. All project state lives in markdown
-under `cairn/`. Boundary rule: **Architecture → DESIGN · Status → ROADMAP ·
-Tasks → milestone files · Decisions → DECISIONS · History → archive + git.**
+This repo uses the cairn plugin. Work goes through its `/cairn` skill:
 
-- Start with `/milestone` — status snapshot, health audit, suggested next
-  action. Never record status or TODOs in this file; anything time-varying
-  rots here.
-- Work tiers: trivial edits (no runtime surface) commit directly to main;
-  user-visible bugs go through `/hotfix`; everything else is a milestone
-  (`/milestone-plan` → `/milestone-implement` → `/milestone-review`).
-- Ideas: "add X to the candidates" appends a ROADMAP row — no ceremony.
-- Nothing merges to main without the user's explicit approval at review.
-- Claude's persistent memory never holds project state; `cairn/` files win
-  any conflict.
-- All skills read the plugin's `skills/shared/tracking-rules.md` first and
-  obey it.
+- **Any request**: `/cairn start`. It handles a trivial edit itself (no
+  runtime surface: a typo, a comment, a ROADMAP row), and it plans anything
+  else on a branch and takes it to review.
+- **Work in flight**: `/cairn resume` picks it up, and `/cairn review` ships it.
+- **Status or "what's next"**: `/cairn status`.
+
+Never build on the default branch. Nothing reaches it without the user's
+approval at the merge question, or for a trivial edit their request.
+
+Candidates are in `cairn/ROADMAP.md`, and the toolchain commands are in
+`cairn/PROFILE.md`. Plans live outside the repo, in the home folder that
+`/cairn status` prints. Never record status or TODOs in this file.
